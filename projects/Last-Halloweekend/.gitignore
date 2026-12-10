@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.netlify/
+.local-db/
+.env*
+*.zip
+
+.npm-cache/

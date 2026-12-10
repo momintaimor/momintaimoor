@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotionLab · A measured computer vision demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1519;--panel:#102327;--line:#2d4447;--ink:#f0f7f2;--quiet:#a1b7b4;--mint:#99f6cb;--orange:#ffc688;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 84% 0%,#11312f 0,transparent 40%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+main{max-width:1200px;margin:auto;padding:30px 32px 48px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:0 0 16px}
+.brand{font:700 19px var(--mono);color:var(--mint);letter-spacing:.05em}.meta,.eyebrow{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--quiet)}.hero{padding:43px 0 29px}
+h1{font-size:clamp(39px,7.8vw,91px);line-height:.99;letter-spacing:-.067em;margin:12px 0 20px;font-weight:720}h1 span{color:var(--mint)}
+.lead{font-size:clamp(16px,2vw,20px);max-width:655px;color:var(--quiet);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:18px}.panel{background:linear-gradient(155deg,#142a2d,#102226);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 13px}
+h2{font-size:17px;margin:0;letter-spacing:-.02em}.toggle{display:flex;gap:4px}
+button{font:600 12px system-ui;color:var(--ink);background:#1b3437;border:1px solid #3e5a5b;border-radius:8px;padding:7px 10px;cursor:pointer}button:hover{background:#295051}button[aria-pressed="true"]{color:#0c251d;background:var(--mint);border-color:var(--mint)}button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+video{display:block;width:100%;aspect-ratio:640/368;background:#101a1f;border:1px solid var(--line);border-radius:10px}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.frame{margin:11px 0 0;font:12px var(--mono);color:var(--quiet)}#state{font-weight:700;color:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}.stat{background:#0f2023;border:1px solid var(--line);padding:12px;border-radius:10px}.stat strong{font:700 clamp(20px,2.3vw,30px) var(--mono);color:var(--mint);display:block}.stat small{color:var(--quiet);display:block;line-height:1.3;margin-top:5px}
+.chart{display:block;width:100%;height:130px;margin-top:16px;background:#0b1d20;border-radius:9px}.chart-caption{font:11px var(--mono);color:var(--quiet);margin:8px 0 3px}.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px;color:var(--quiet);font-size:12px}.legend em{font-style:normal;color:var(--mint)}.legend span:last-child em{color:var(--orange)}
+.notes{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.notes p{color:var(--quiet);margin:9px 0 0;font-size:14px}.foot{padding-top:22px;color:var(--quiet);font-size:12px}
+@media(max-width:780px){main{padding:23px 16px}.grid,.notes{grid-template-columns:1fr}.hero{padding:33px 0 25px}header .meta{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">MOTIONLAB / 01</span><span class="meta">OpenCV · Offline benchmark</span></header>
+<section class="hero"><p class="eyebrow">Computer vision case study</p><h1>Track the marker.<br><span>Measure the miss.</span></h1><p class="lead">Can a small vision pipeline follow a target without inventing where it went? Scrub the actual output, switch off the overlay, and inspect every frame against known coordinates.</p></section>
+<div class="grid">
+<section class="panel" aria-labelledby="view-title">
+<div class="panel-head"><h2 id="view-title">Playback</h2><div class="toggle" aria-label="Video view"><button id="tracked" type="button" aria-pressed="true">Tracked</button><button id="raw" type="button" aria-pressed="false">Raw footage</button></div></div>
+<video id="video" controls preload="metadata" playsinline aria-label="Synthetic marker tracking video"></video>
+<div class="controls"><button id="occlusion">Jump to occlusion</button><button id="start">Back to start</button></div><p class="frame"><span id="time">0.00 s</span> · <span id="state">Ready</span></p>
+</section>
+<section class="panel" aria-labelledby="bench-title">
+<div class="panel-head"><h2 id="bench-title">Measured on the sample</h2><button id="download">Export observations CSV</button></div>
+<div class="stats"><div class="stat"><strong id="recall">–</strong><small>Visible frames within 20 px</small></div><div class="stat"><strong id="error">–</strong><small>Mean visible position error</small></div><div class="stat"><strong id="false">–</strong><small>False detections during occlusion</small></div><div class="stat"><strong id="frames">–</strong><small>Frames analyzed</small></div></div>
+<p id="plotlabel" class="chart-caption">Position error by frame, from start to finish</p><canvas class="chart" id="chart" width="720" height="250" role="img" aria-labelledby="plotlabel"></canvas>
+<div class="legend"><span><em>●</em> Measured error</span><span><em>■</em> Target hidden</span><span>│ Playhead</span></div>
+</section>
+</div>
+<div class="notes">
+<section class="panel"><h2>How it works</h2><p>HSV thresholding isolates the marker. Morphological filtering removes small noise, and contour shape plus a short motion estimate ranks candidates. Close calls and missing observations return no coordinates instead of fabricating a track.</p></section>
+<section class="panel"><h2>What this does not prove</h2><p>This is one deterministic synthetic tabletop clip. Error is center-to-center distance in pixels, not physical displacement. The score is a ranking heuristic, not a calibrated probability. Real footage with different colors, lighting, or similarly colored targets may need tuning.</p></section>
+</div>
+<footer class="foot">The MP4s, observations, and measurements are embedded. No camera, third-party files, or internet required.</footer>
+<noscript>Enable JavaScript to load the embedded video and report.</noscript>
+</main>
+<script type="application/json" id="data">__MOTIONLAB_DATA__</script>
+<script>
+(() => {
+'use strict';
+const d=JSON.parse(document.getElementById('data').textContent), r=d.report, $=id=>document.getElementById(id),
+video=$('video'), canvas=$('chart'), ctx=canvas.getContext('2d'), sources={};
+for (const id of ['raw','tracked']) {
+  const raw=atob(d.videos[id]);
+  sources[id]=URL.createObjectURL(new Blob([Uint8Array.from(raw,ch=>ch.charCodeAt(0))],{type:'video/mp4'}));
+}
+$('recall').textContent=r.localized+'/'+r.visible_frames;
+$('error').textContent=r.mean_error_px.toFixed(2)+' px';
+$('false').textContent=r.occluded_false_detections+'/'+r.occluded_frames;
+$('frames').textContent=String(r.frames);
+const scale=Math.max(.25,Math.ceil(r.worst_error_px * 4)/4), left=62,right=17,top=18,bottom=43;
+const width=canvas.width-left-right, height=canvas.height-top-bottom;
+function view() {
+  const i=Math.min(r.frames-1,Math.max(0,Math.floor((video.currentTime+.008)*r.fps)));
+  const row=d.rows[i];
+  $('time').textContent=video.currentTime.toFixed(2)+' s / '+r.seconds.toFixed(1)+' s';
+  const seen=row.detected==='1';
+  $('state').textContent=seen ? 'Observed · '+Number(row.error_px).toFixed(2)+' px error · score '+Number(row.score).toFixed(2) : 'Not observed · no position reported';
+  $('state').style.color=seen?'var(--mint)':'var(--orange)';
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.font='19px monospace';ctx.fillStyle='#a1b7b4';ctx.strokeStyle='#2d4447';ctx.lineWidth=2;
+  for (const tick of [0,.5,1]) {const y=top+height*(1-tick);ctx.fillText((scale*tick).toFixed(2),8,y+5);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(left+width,y);ctx.stroke();}
+  d.rows.forEach((row,j)=>{if(row.visible==='0'){ctx.fillStyle='#ffc68830';ctx.fillRect(left+j/r.frames*width,top,width/r.frames+1,height);}});
+  ctx.strokeStyle='#99f6cb';ctx.lineWidth=2.5;ctx.beginPath();let drawing=false;
+  d.rows.forEach((row,j)=>{if(row.error_px===''){drawing=false;return;}const x=left+j/(r.frames-1)*width,y=top+height*(1-Number(row.error_px)/scale);if(drawing)ctx.lineTo(x,y);else ctx.moveTo(x,y);drawing=true;});ctx.stroke();
+  const playhead=left+i/(r.frames-1)*width;ctx.strokeStyle='#f0f7f2';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(playhead,top);ctx.lineTo(playhead,top+height);ctx.stroke();
+  ctx.fillStyle='#a1b7b4';ctx.fillText('0 s',left,canvas.height-13);ctx.fillText(r.seconds+' s',canvas.width-70,canvas.height-13);
+}
+function activate(mode){
+  const t=video.currentTime, playing=!video.paused;
+  ['raw','tracked'].forEach(name=>$(name).setAttribute('aria-pressed',String(mode===name)));
+  video.addEventListener('loadedmetadata',()=>{video.currentTime=Math.min(t,video.duration);if(playing)video.play().catch(()=>{});view();},{once:true});
+  video.src=sources[mode];
+}
+['raw','tracked'].forEach(name=>$(name).addEventListener('click',()=>activate(name)));
+video.addEventListener('timeupdate',view);video.addEventListener('seeked',view);
+$('occlusion').addEventListener('click',()=>{video.currentTime=Number(d.rows.find(x=>x.visible==='0').time_s)+.02;});
+$('start').addEventListener('click',()=>{video.currentTime=0;});
+$('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([d.csv],{type:'text/csv'})), a=document.createElement('a');a.href=url;a.download='motionlab-observations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+activate('tracked');view();
+})();
+</script>
+</body>
+</html>

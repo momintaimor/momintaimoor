@@ -1,0 +1,16 @@
+{
+  "frames": 264,
+  "fps": 24.0,
+  "seconds": 11.0,
+  "detected": 236,
+  "width": 640,
+  "height": 368,
+  "visible_frames": 236,
+  "occluded_frames": 28,
+  "localized": 236,
+  "recall_20px": 1.0,
+  "occluded_false_detections": 0,
+  "mean_error_px": 0.1279274973292957,
+  "median_error_px": 0.1296244172654168,
+  "worst_error_px": 0.24626002517665607
+}

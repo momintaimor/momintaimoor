@@ -1,0 +1,13 @@
+name: Java 17 verification
+on: [push, pull_request]
+jobs:
+  calculator:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - run: sh build.sh
+    - run: java -jar dist/Calculator.jar --trace '2^3^2'
