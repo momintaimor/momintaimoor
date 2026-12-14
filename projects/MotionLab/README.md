@@ -1,12 +1,10 @@
 # MotionLab
 
-[Try the live demo](https://motionlab-demo.mattekiwi5.chatgpt.site).
-
 **A computer vision benchmark you can inspect frame by frame.** MotionLab tracks a colored training marker, overlays the measured path on a video, and scores detections against known positions in a synthetic clip. It deliberately reports “not observed” when it cannot make a confident match.
 
 ## Start here
 
-1. Open the [live demo](https://motionlab-demo.mattekiwi5.chatgpt.site/). For offline use, first generate **Open MotionLab.html** locally with the build command below, then open it in an H.264-capable browser. The generated export is not checked in. Neither demo needs camera permission.
+1. Run the tracker with the commands below to generate an annotated video and CSV. Optionally build and open **Open MotionLab.html** in an H.264-capable browser to inspect that run frame by frame. The generated export is not checked in. No camera permission is required.
 2. Play the clip, switch between **Tracked** and **Raw footage**, and jump to an occlusion.
 3. Read the position-error chart or download the actual observations as CSV.
 
