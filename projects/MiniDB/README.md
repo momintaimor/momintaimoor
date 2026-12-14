@@ -1,6 +1,6 @@
 # MiniDB
 
-[Try the live demo](https://minidb-demo.mattekiwi5.chatgpt.site).
+[Reproduce the native recovery run](https://github.com/momintaimor/MiniDB#reproduce-an-interrupted-write).
 
 A C++17 persistence project: an append-only key–value file, a recoverable tail, a rebuilt hash index, and a small SQL-style command interface. The benchmark and replay are captured from this engine, not invented.
 
