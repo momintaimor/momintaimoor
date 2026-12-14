@@ -2,11 +2,9 @@
 
 A portfolio showcase prepared from scratch: a small arithmetic language with a visual inspector. Instead of only displaying the answer, it reveals what the calculator tokenized and how it grouped the expression. No earlier Calculator source was present in the preparation workspace.
 
-[Try the browser workbench](https://calculator-expression-workbench.mattekiwi5.chatgpt.site/)
-
 ## Build and run locally
 
-From this directory, build with a full JDK 17+ using `sh build.sh` on Linux/macOS or `build.cmd` on Windows. This generates `dist/Calculator.jar`; compiled binaries are not checked into this repository. There is also a [ready-to-run Java download](https://calculator-expression-workbench.mattekiwi5.chatgpt.site/Calculator.jar).
+From this directory, build with a full JDK 17+ using `sh build.sh` on Linux/macOS or `build.cmd` on Windows. This generates `dist/Calculator.jar`; compiled binaries are not checked into this repository.
 
 - **Windows desktop:** Double-click **Run-Calculator.cmd**.
 - **Linux, macOS or Windows terminal:** Run these commands from the Calculator folder.
