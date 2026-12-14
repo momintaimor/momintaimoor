@@ -6,16 +6,16 @@ I build software to make tricky behavior visible: whether a numerical simulation
 
 [Connect on LinkedIn](https://www.linkedin.com/in/momin-taimoor-387260427/)
 
-## Try a project
+## Projects
 
-| Project | What to look for | Demo | Source |
-| --- | --- | --- | --- |
-| **MiniDB** | A C++ file-backed database engine with indexed lookups and recovery from incomplete tail writes. The browser demo replays sample runs from the native engine. | [Inspect a run](https://minidb-demo.mattekiwi5.chatgpt.site) | [C++17 source and recovery test](https://github.com/momintaimor/MiniDB) |
-| **ApplicationOS** | A student internship tracker that proposes updates from pasted recruiting emails and asks for confirmation before merging them. The hosted demo stores records in the browser. | [Open tracker](https://applicationos-tracker.mattekiwi5.chatgpt.site) | [Python, FastAPI, SQLite and JavaScript](https://github.com/momintaimor/ApplicationOS) |
-| **OrbitLab v2** | Compare classic, serial-row, and parallel force calculations. The benchmark shows where parallelism helps and where scheduling costs more. The downloadable app is the Java simulation; the site visualizes recorded results. | [Explore benchmark](https://orbitlab-v2-benchmarks.mattekiwi5.chatgpt.site/) | [Java and Swing](https://github.com/momintaimor/OrbitLab/tree/orbitlab-v2) |
-| **MotionLab** | An OpenCV marker-tracking benchmark on synthetic footage. Compare raw and tracked video, then jump to an occlusion to see when the tracker reports no position. | [Explore the benchmark](https://motionlab-demo.mattekiwi5.chatgpt.site) | [Python and OpenCV](projects/MotionLab) |
-| **Calculator Expression Workbench** | Enter an expression and see its tokens and parse tree. A Java desktop app and a JavaScript browser companion share the same arithmetic grammar. | [Try an expression](https://calculator-expression-workbench.mattekiwi5.chatgpt.site/) | [Java and JavaScript](projects/Calculator) |
-| **DePauw: The Last Halloweekend** | A cooperative text adventure with shared turns, inventory, crafting, and a three-night campaign. The local offline edition is same-device hot-seat play. | [Open the game](https://depauw-last-halloweekend.netlify.app/) | [TypeScript and React](projects/Last-Halloweekend) |
+| Project | What it does | Run or inspect |
+| --- | --- | --- |
+| **MiniDB** | C++17 key–value storage engine. Rebuilds its index and removes an incomplete tail on reopen. | [Source, recovery test, and native run command](https://github.com/momintaimor/MiniDB) |
+| **ApplicationOS** | Internship tracker with a review step for updates suggested from recruiting email. | [Source and local setup](https://github.com/momintaimor/ApplicationOS) · [FastAPI release](https://github.com/momintaimor/ApplicationOS/releases/tag/v0.3.0) |
+| **OrbitLab** | Java desktop gravity simulator with energy tracking, two integrators, and a reproducible performance benchmark in v2. | [Download the Java app](https://github.com/momintaimor/OrbitLab/releases/tag/v1.1.0) · [v2 solver and benchmark](https://github.com/momintaimor/OrbitLab/tree/orbitlab-v2) |
+| **MotionLab** | OpenCV marker tracking with an occlusion test against known positions on synthetic footage. | [Source, local tracker, and tests](projects/MotionLab) |
+| **Calculator Expression Workbench** | Java calculator with a CLI and desktop interface that expose tokens and expression trees. | [Source and local build](projects/Calculator) |
+| **DePauw: The Last Halloweekend** | Campus survival text adventure; the separate local edition uses same-device hot-seat play. | [Play the original online game](https://depauw-last-halloweekend.netlify.app/) · [Source](projects/Last-Halloweekend) |
 
 ## Engineering and research
 
